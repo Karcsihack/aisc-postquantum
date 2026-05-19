@@ -1,0 +1,12 @@
+{
+  "name": "qss-quantum-semantic-sync",
+  "version": "1.0.0",
+  "description": "Quantum Semantic Sync — Post-Quantum AI Communication UI",
+  "scripts": {
+    "dev": "python -m aisc.ui_server",
+    "start": "python -m aisc.ui_server",
+    "demo": "python mvp_demo.py",
+    "test": "python -m pytest tests/"
+  },
+  "private": true
+}

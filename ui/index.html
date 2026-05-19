@@ -1,0 +1,187 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>QSS · Quantum Semantic Sync</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<script src="https://cdn.tailwindcss.com"></script>
+<script>
+tailwind.config = {
+  theme: {
+    extend: {
+      colors: {
+        midnight: '#070b1a',
+        deepblue: '#0b1230',
+        violet:   '#1a1442',
+        cyanglow: '#22d3ee',
+        indigoglow: '#6366f1',
+        neonlime: '#84ffb1',
+      },
+      fontFamily: {
+        sans: ['"Space Grotesk"', 'system-ui', 'sans-serif'],
+        mono: ['"JetBrains Mono"', 'ui-monospace', 'monospace'],
+      },
+      boxShadow: {
+        glow: '0 0 60px 10px rgba(34, 211, 238, .35)',
+        glowi: '0 0 60px 10px rgba(99, 102, 241, .35)',
+      },
+    }
+  }
+}
+</script>
+<link rel="stylesheet" href="styles.css" />
+</head>
+<body class="min-h-screen text-slate-200 font-sans bg-midnight overflow-hidden">
+
+<!-- Fondo en gradiente animado -->
+<div class="fixed inset-0 -z-10 bg-gradient-to-br from-midnight via-deepblue to-violet animate-bgflow"></div>
+<canvas id="bg-stars" class="fixed inset-0 -z-10"></canvas>
+
+<header class="flex items-center justify-between px-8 py-5 border-b border-white/5 backdrop-blur-md">
+  <div class="flex items-center gap-3">
+    <div class="w-9 h-9 rounded-lg bg-gradient-to-br from-cyanglow to-indigoglow shadow-glow"></div>
+    <div>
+      <h1 class="text-xl font-bold tracking-wide">Quantum Semantic Sync</h1>
+      <p class="text-[11px] uppercase tracking-[0.25em] text-slate-400" data-i18n="tagline">post-quantum · semantic · stealth</p>
+    </div>
+  </div>
+  <div class="flex items-center gap-6 text-xs text-slate-400">
+    <span id="hdr-model" class="font-mono">model: …</span>
+    <span id="hdr-kem"   class="font-mono">kem: …</span>
+    <span class="flex items-center gap-2">
+      <span class="w-2 h-2 rounded-full bg-neonlime shadow-[0_0_8px_2px_#84ffb1] animate-pulse"></span>
+      <span data-i18n="online">Online</span>
+    </span>
+    <div id="lang-switch" class="flex items-center gap-1 ml-2 rounded-full border border-white/10 bg-white/5 p-0.5" role="group" aria-label="Language">
+      <button data-lang="es" class="lang-btn px-2.5 py-0.5 rounded-full text-[11px] font-semibold tracking-wide" title="Español (España)">ES</button>
+      <button data-lang="en" class="lang-btn px-2.5 py-0.5 rounded-full text-[11px] font-semibold tracking-wide" title="English">EN</button>
+    </div>
+  </div>
+</header>
+
+<!-- Layout de 3 columnas -->
+<main class="grid grid-cols-12 gap-6 px-8 py-6 h-[calc(100vh-80px)]">
+
+  <!-- ░░ COLUMNA IZQUIERDA ░░ -->
+  <aside class="col-span-3 flex flex-col gap-5">
+
+    <!-- Privacy Monitor -->
+    <section class="glass p-5 rounded-2xl flex-1">
+      <div class="flex items-center justify-between mb-3">
+        <h2 class="text-sm font-semibold tracking-wide" data-i18n="privacy_monitor">Privacy Monitor</h2>
+        <span class="text-[10px] uppercase tracking-widest text-cyanglow" data-i18n="on_device_ner">on-device · NER</span>
+      </div>
+      <ul id="privacy-list" class="space-y-2 text-sm">
+        <li class="text-slate-500 text-xs italic" data-i18n="privacy_empty">Sin datos aún. Arrastra un archivo al vórtice.</li>
+      </ul>
+    </section>
+
+    <!-- Quantum Status -->
+    <section class="glass p-5 rounded-2xl">
+      <div class="flex items-start gap-4">
+        <div class="atom">
+          <div class="nucleus"></div>
+          <div class="orbit orbit-x"></div>
+          <div class="orbit orbit-y"></div>
+          <div class="orbit orbit-z"></div>
+        </div>
+        <div>
+          <p class="text-[10px] uppercase tracking-[0.25em] text-slate-400" data-i18n="quantum_status">Quantum status</p>
+          <p class="text-base font-semibold text-neonlime">Lattice-Based PQC</p>
+          <p class="text-xs text-slate-300" data-i18n="active_secure">Active &amp; Secure</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Efficiency Hub -->
+    <section class="glass p-5 rounded-2xl">
+      <h2 class="text-sm font-semibold tracking-wide mb-3" data-i18n="efficiency_hub">Efficiency Hub</h2>
+      <div class="grid grid-cols-2 gap-3 text-center">
+        <div class="rounded-xl bg-white/5 p-3">
+          <p class="text-[10px] uppercase text-slate-400" data-i18n="original">Original</p>
+          <p id="kpi-original" class="text-2xl font-bold font-mono">0 B</p>
+        </div>
+        <div class="rounded-xl bg-cyan-500/10 border border-cyanglow/30 p-3">
+          <p class="text-[10px] uppercase text-cyanglow" data-i18n="seed_sent">Seed sent</p>
+          <p id="kpi-seed" class="text-2xl font-bold font-mono text-cyanglow">0 B</p>
+        </div>
+      </div>
+      <div class="mt-3 text-center">
+        <p class="text-[10px] uppercase text-slate-400" data-i18n="compression_ratio">Compression ratio</p>
+        <p id="kpi-ratio" class="text-lg font-semibold text-neonlime">— %</p>
+      </div>
+    </section>
+
+  </aside>
+
+  <!-- ░░ COLUMNA CENTRAL ░░ -->
+  <section class="col-span-6 flex flex-col items-center justify-start pt-2">
+
+    <h2 class="text-xs uppercase tracking-[0.3em] text-slate-400 mb-1" data-i18n="semantic_vortex">Semantic Vortex</h2>
+    <p class="text-slate-500 text-sm mb-4" data-i18n="vortex_sub">Drop any document — it dissolves into a quantum seed.</p>
+
+    <!-- Vortex (drop zone) -->
+    <div id="vortex" class="vortex relative w-[420px] h-[420px] rounded-full
+                            border-2 border-dashed border-cyanglow/60
+                            shadow-glow flex items-center justify-center">
+      <div class="vortex-inner"></div>
+      <div class="vortex-core"></div>
+      <canvas id="particles" class="absolute inset-0 rounded-full pointer-events-none"></canvas>
+
+      <div id="vortex-label" class="absolute text-center px-6 pointer-events-none select-none">
+        <p class="text-cyanglow font-mono text-xs uppercase tracking-[0.3em]" data-i18n="drop_file_here">drop · file · here</p>
+        <p class="text-slate-500 text-xs mt-1">PDF · TXT · DOCX · MD</p>
+      </div>
+
+      <input id="file-input" type="file" class="hidden" />
+    </div>
+
+    <!-- Acciones rápidas -->
+    <div class="flex gap-3 mt-6">
+      <button id="btn-pick"   class="btn-primary" data-i18n="choose_file">Choose file</button>
+      <button id="btn-text"   class="btn-ghost" data-i18n="send_text">Send text…</button>
+      <button id="btn-search" class="btn-ghost" data-i18n="search_seeds">Search seeds</button>
+    </div>
+
+    <!-- Mini composer / search -->
+    <div id="composer" class="hidden mt-5 w-full max-w-2xl glass p-4 rounded-2xl">
+      <input id="composer-label" data-i18n-placeholder="composer_label_ph" placeholder="Etiqueta (ej: Contract_Acero)"
+             class="input mb-2" />
+      <textarea id="composer-text" rows="4"
+                data-i18n-placeholder="composer_text_ph" placeholder="Pega aquí el texto del documento…"
+                class="input resize-none"></textarea>
+      <div class="flex justify-end gap-2 mt-2">
+        <button id="composer-cancel" class="btn-ghost" data-i18n="cancel">Cancel</button>
+        <button id="composer-send"   class="btn-primary" data-i18n="sync_into_vortex">Sync into vortex</button>
+      </div>
+    </div>
+
+    <div id="searchbox" class="hidden mt-5 w-full max-w-2xl glass p-4 rounded-2xl">
+      <input id="search-q" data-i18n-placeholder="search_ph" placeholder="¿Qué acordamos sobre…?"
+             class="input" />
+      <ul id="search-results" class="mt-3 space-y-2 text-sm"></ul>
+    </div>
+
+  </section>
+
+  <!-- ░░ COLUMNA DERECHA ░░ -->
+  <aside class="col-span-3 flex flex-col">
+    <section class="glass p-5 rounded-2xl flex-1 flex flex-col">
+      <div class="flex items-center justify-between mb-3">
+        <h2 class="text-sm font-semibold tracking-wide" data-i18n="decision_thread">Decision Thread</h2>
+        <span class="text-[10px] uppercase tracking-widest text-indigoglow" data-i18n="ai_summarized">AI-summarized</span>
+      </div>
+      <ul id="feed" class="space-y-3 overflow-y-auto pr-1 flex-1 thin-scroll">
+        <li class="text-slate-500 text-xs italic" data-i18n="feed_empty">Sin decisiones aún.</li>
+      </ul>
+    </section>
+  </aside>
+
+</main>
+
+<script src="app.js"></script>
+</body>
+</html>
